@@ -1,91 +1,370 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="zh-Hant-HK">
 <head>
-                <style></style>
-            </head>
-            <body>
-                
-    
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/algoliasearch@4.17.0/dist/algoliasearch.umd.js"></script>
-        <meta charset="UTF-8">
-        <title>My 1st Mini Test 小网站 </title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我與佛教的相遇｜王睿</title>
+<meta name="description" content="一個由滾動驅動的佛教故事：由推門入殿、閉眼回憶，到睜眼離開，用 AI 與互動把佛法帶給年輕人。">
+<link rel="stylesheet" href="style.css?v=41">
+<link rel="stylesheet" href="ritual.css?v=14">
+<link rel="stylesheet" href="sutra.css?v=2">
+<link rel="stylesheet" href="projects.css?v=1">
+</head>
+<body>
 
-        
-        
-            <div style="text-align: center;
-                padding: 40px;
-                font-size: 20px;">
-            <h3>test</h3>
-            Q1. 身边有什么工具<br>
-        
-            <img src="https://p3-pc-sign.douyinpic.com/tos-cn-i-0813c001/o8EteqgbNAEz9yBdAz9l5LC6HhACfAAa7RAINE~tplv-dy-aweme-images:q75.webp?biz_tag=aweme_images&amp;from=327834062&amp;lk3s=138a59ce&amp;s=PackSourceEnum_SEARCH&amp;sc=image&amp;se=false&amp;x-expires=1772236800&amp;x-signature=Y2rW45mP0B49CXwqwB3zye%2BdQ%2B4%3D" width="20%">
-            <div style="text-align: center;
-                padding: 40px;
-                font-size: 20px;">
-            <input type="radio" name="q1" id="ans1">剪刀
-            <input type="radio" name="q1" id="ans2">针线
-            <input type="radio" name="q1" id="ans3">熨烫机
-            <button onclick="question1()">Submit</button>
-            <p id="results1"></p>
-               
-               Q2. 个人还是多人参与裁剪<br>
-        
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQl47qbwcWHo-ycdA2MeqviADCAg67hJtagVQ&amp;s" width="20%">
-            <div style="text-align: center;
-                padding: 40px;
-                font-size: 20px;">
-            <input type="radio" name="q2" id="ans4">个人
-            <input type="radio" name="q2" id="ans5">两人
-            <input type="radio" name="q2" id="ans6">多人
-            <button onclick="question2()">Submit</button>
-            <p id="results2"></p>
-            
-            Q3. 喜欢爸爸还是妈妈<br>
-        
-            <img src="https://stickershop.line-scdn.net/stickershop/v1/sticker/637928342/android/sticker.png" width="20%">
-            <div style="text-align: center;
-                padding: 40px;
-                font-size: 20px;">
-            <input type="radio" name="q3" id="ans7">爸爸
-            <input type="radio" name="q3" id="ans8">妈妈
-          
-            <button onclick="question3()">Submit</button>
-            <p id="results3">接受妈妈的制裁吧 <img src="https://stickershop.line-scdn.net/stickershop/v1/sticker/637928344/android/sticker.png" width="20%"></p>
-            
+<div class="loader" id="loader" aria-hidden="true"><i></i><span>正在推開門</span></div>
 
-                <script>function question1(){
-    var ans1 = document.getElementById("ans1");
-    var ans2 = document.getElementById("ans2");
-    var ans3 = document.getElementById("ans3");
+<!-- 01 首屏：滾動播放的第一身影片 -->
+<section class="intro" id="top">
+  <div class="intro-stage">
+    <canvas id="hero-frame" width="1600" height="900" aria-label="第一身視角：推門入殿，走向佛像，最後閉眼"></canvas>
+    <div class="intro-shade"></div>
+    <div class="intro-black"></div>
 
-    if(ans2.checked){
-       document.getElementById("results1").innerText= "准备开始了吗？";
-    }else if(ans1.checked || ans3.checked){
-        document.getElementById("results1").innerHTML= "准备开始了嘛～ <img src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHl2QAASGueQiCOX2iM3vzIieh71Uf6CVcbg&s' width='20%'>";
-    }
-}
-function question2(){
-    var ans4 = document.getElementById("ans4");
-    var ans5 = document.getElementById("ans5");
-    var ans6 = document.getElementById("ans6");
+    <div class="intro-copy">
+      <p class="eyebrow">第一章</p>
+      <h1>我與佛教的相遇</h1>
+      <p class="sub">推開門之前，佛只在故事裏。</p>
+    </div>
 
-    if(ans5.checked){
-       document.getElementById("results2").innerText= "准备开始了吗？";
-    }else if(ans4.checked || ans6.checked){
-        document.getElementById("results2").innerHTML= "准备开始了嘛～ <img src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ62Yjj65Y6rg6tRcFWLjRB1nXDBkZu1Fsn_Q&s' width='20%'>";
-    }
-}
-function question3(){
-    var ans7 = document.getElementById("ans7");
-    var ans8 = document.getElementById("ans8");
+    <div class="intro-narration">
+      <p class="intro-line intro-door">門外是紅塵，<br>推開門，是清淨。</p>
+      <div class="intro-thoughts" aria-label="走近佛像時的心裏話">
+        <p>真的靈驗嗎？</p>
+        <p>我好希望可以考上理想的大學。</p>
+        <p>希望我的家人、朋友都平平安安、健健康康。</p>
+        <p>希望大家都可以心想事成。</p>
+      </div>
+      <p class="intro-line intro-prayer">合掌之時，<br>心忽然靜了下來。</p>
+      <p class="intro-line intro-eyes">閉目之時，前塵往事如煙，<br>一一浮現。</p>
+    </div>
 
+    <div class="buddha-callout" aria-labelledby="buddha-note-title">
+      <article class="buddha-note buddha-note-name is-left">
+        <span class="buddha-dot" aria-hidden="true"></span>
+        <svg class="buddha-leader" aria-hidden="true"><path></path></svg>
+        <div class="buddha-note-card">
+          <p class="buddha-kicker">佛像特寫 · 藝術示意</p>
+          <h2 id="buddha-note-title">釋迦牟尼佛</h2>
+          <p class="buddha-sub">佛教創始人</p>
+        </div>
+      </article>
 
-    if(ans7.checked){
-       document.getElementById("results3").innerHTML= "接受妈妈的制裁吧 <img src='https://stickershop.line-scdn.net/stickershop/v1/sticker/637928344/android/sticker.png' width='20%'>";
-    }else if(ans8.checked){
-        document.getElementById("results3").innerHTML= "接受爸爸的制裁吧～ <img src='https://stickershop.line-scdn.net/stickershop/v1/sticker/637928348/android/sticker.png' width='20%'>";
-    }
-}</script>
-            
-        
-    </div></div></div></div></body>
+      <article class="buddha-note buddha-note-who is-left">
+        <span class="buddha-dot" aria-hidden="true"></span>
+        <svg class="buddha-leader" aria-hidden="true"><path></path></svg>
+        <div class="buddha-note-card">
+          <p class="buddha-kicker">他是誰</p>
+          <p>約二千五百多年前，古印度的一位王子，名叫悉達多。二十九歲離開王宮出家；三十五歲在菩提樹下覺悟成佛，此後四十五年四處說法，直到八十歲涅槃。</p>
+        </div>
+      </article>
+
+      <article class="buddha-note buddha-note-meaning">
+        <span class="buddha-dot" aria-hidden="true"></span>
+        <svg class="buddha-leader" aria-hidden="true"><path></path></svg>
+        <div class="buddha-note-card">
+          <p class="buddha-kicker">他代表什麼</p>
+          <p>「佛」的意思，就是覺悟的人。他代表智慧與慈悲，也代表一條中道：不逃避世界，也不折磨自己，在生活中覺醒。</p>
+          <p class="buddha-sign">右手結<em>無畏印</em>，意思是：<strong>不要害怕。</strong></p>
+          <p class="buddha-blessing">信眾也常向佛祈願<em>智慧、平安與健康</em>。</p>
+        </div>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<section class="ritual" id="recall" aria-labelledby="ritual-heading">
+  <div class="ritual-stage" inert>
+    <div class="ritual-camera">
+      <div class="ritual-walk-scene">
+        <div class="ritual-fallback" aria-hidden="true">
+          <img class="ritual-sky" alt="" crossorigin="anonymous">
+          <video class="ritual-walk" aria-hidden="true" muted loop playsinline preload="none"></video>
+          <img class="ritual-still" alt="" crossorigin="anonymous">
+        </div>
+        <canvas class="ritual-scene-canvas" aria-hidden="true"></canvas>
+        <h2 id="ritual-heading">
+          <small>第二章</small>
+          <span>憶起</span>
+          <em>閉目之時，前塵往事如煙，一一浮現。</em>
+        </h2>
+        <canvas class="ritual-title-canvas" aria-hidden="true"></canvas>
+      </div>
+      <div class="ritual-shot ritual-robe" role="img" aria-label="Rust robe detail"><i></i></div>
+      <div class="ritual-shot ritual-lantern" role="img" aria-label="Lantern detail"><i></i></div>
+      <div class="ritual-caption"><p><span class="line"><span>那時，佛教於我，</span></span><span class="line"><span>只是《西遊記》裏的故事。</span></span></p></div>
+      <div class="ritual-caption"><p><span class="line"><span>後來，我走進課堂，也走進寺院。</span></span><span class="line"><span>修行慢慢有了生活的形狀。</span></span></p></div>
+      <div class="ritual-profile">
+        <div class="ritual-profile-image">
+          <video muted loop playsinline preload="none" aria-label="The monk lifts his chin and raises his lantern."></video>
+          <svg class="ritual-rays" viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+      </div>
+      <div class="ritual-caption"><p><span class="line"><span>我沒有看見一道神蹟，</span></span><span class="line"><span>卻在一次次練習裏，<em>看見自己的心</em>。</span></span></p></div>
+      <div class="ritual-caption"><p><span class="line"><span>我想把這點光帶回去，</span></span><span class="line"><span>帶給仍在尋找答案的人。</span></span></p></div>
+    </div>
+    <div class="ritual-timeline" aria-labelledby="ritual-timeline-title">
+      <header class="ritual-timeline-head">
+        <p>卷二 · 六段記憶</p>
+        <h2 id="ritual-timeline-title">我的時間線</h2>
+        <span>它們沒有排成直線，卻一直把我帶到今天。</span>
+      </header>
+      <div class="ritual-timeline-track">
+        <article class="rt-card rt-left">
+          <span class="rt-dot" aria-hidden="true"></span>
+          <p class="rt-kicker"><b>01</b><span>相遇</span></p>
+          <h3>故事裏的佛教</h3>
+          <p class="rt-main">小時候，我以為佛教就是《西遊記》裏的唐僧取經，要走過九九八十一難。那時我覺得，佛法離日常生活很遠。</p>
+          <div class="rt-sub">
+            <p class="rt-sub-kicker">後來才知道</p>
+            <p>佛教不只是求保佑，更是一套面對煩惱、練習覺察的方法。</p>
+          </div>
+        </article>
+        <article class="rt-card rt-right">
+          <span class="rt-dot" aria-hidden="true"></span>
+          <p class="rt-kicker"><b>02</b><span>學習</span></p>
+          <h3>修行走進日常</h3>
+          <p class="rt-main">2025/26 上學期，我修讀 TRA1224《Living in Buddhism》，取得 A。課上以觀像念佛、抄經（書寫經文）與持誦《心經》修行，也把功課拍成《生活中的佛修》。</p>
+          <div class="rt-sub">
+            <p class="rt-sub-kicker">課堂上的三種佛修</p>
+            <ul>
+              <li><b>觀像念佛</b>：也是造像功德。《觀無量壽佛經》第十三觀教觀像念佛，《造像功德經》說造像功德無量，見佛像者「一歷眼根，永為道種」；畫的時候心定在佛像上，心就靜下來。</li>
+              <li><b>抄經（書寫）</b>：屬於「受持、讀誦、解說、書寫」四種修經方式；逐字抄寫讓心安住字句、長養慈悲與智慧，也是弘一大師所說抄經十種功德的第一項——當下身心安住善法。</li>
+              <li><b>持誦《心經》</b>：以持誦修智慧。《心經》說「照見五蘊皆空」，智慧用來轉化煩惱、度一切苦厄。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="rt-card rt-left rt-inset">
+          <span class="rt-dot" aria-hidden="true"></span>
+          <p class="rt-kicker"><b>03</b><span>體驗</span></p>
+          <h3>走路也是修行</h3>
+          <p class="rt-main">後來我到深圳弘法寺，第一次跟着隊伍行香。腳步慢下來以後，才發現走路也可以修行，動中也可以靜下來。</p>
+          <div class="rt-sub">
+            <p class="rt-sub-kicker">行香是甚麼</p>
+            <p>不是普通的散步：把注意力放回腳步和呼吸，走路本身也是禪修；走進寺院、參加佛誕活動，也是親近三寶。</p>
+          </div>
+        </article>
+        <article class="rt-card rt-right">
+          <span class="rt-dot" aria-hidden="true"></span>
+          <p class="rt-kicker"><b>04</b><span>獲獎</span></p>
+          <h3>理解「和諧共生」</h3>
+          <p class="rt-main">2026 年，我參加國際佛光會香港協會、香港佛光道場主辦的「和諧共生」佛誕徵文比賽，得到大專組優異獎。寫作時，我把人間佛教的「和諧共生」講給讀者聽——這是弘法，也是思惟法義：人與人、人與自然彼此依存。</p>
+          <div class="rt-sub">
+            <p class="rt-sub-kicker">和諧共生</p>
+            <p>從緣起看人與人、人與自然的相互依存；慈悲不是口號，是看見別人的需要。</p>
+          </div>
+        </article>
+        <article class="rt-card rt-left">
+          <span class="rt-dot" aria-hidden="true"></span>
+          <p class="rt-kicker"><b>05</b><span>分享</span></p>
+          <h3>把學到的帶回人群</h3>
+          <p class="rt-main">我推薦了 4 位朋友修讀 TRA1224《Living in Buddhism》，他們後來都選了這門課。不是急著說服，而是先聽他們的需要，再陪他們一起走進課堂。</p>
+          <div class="rt-sub">
+            <p class="rt-sub-kicker">分享 · 四攝法</p>
+            <p>推薦朋友修課，是四攝法——布施、愛語、利行、同事：先理解對方的需要，再陪伴他走近佛法。</p>
+          </div>
+        </article>
+        <article class="rt-card rt-right rt-inset">
+          <span class="rt-dot" aria-hidden="true"></span>
+          <p class="rt-kicker"><b>06</b><span>未來</span></p>
+          <h3>用 AI 讓人先感興趣</h3>
+          <p class="rt-main">《維摩詰經》說「先以欲鉤牽，後令入佛智」。我想用 AI 和互動，先讓年輕人覺得佛法有趣，再一步步走進來；這是方便法門，也是我願利益更多人的發心。</p>
+          <div class="rt-sub">
+            <p class="rt-sub-kicker">方便法門</p>
+            <p>先讓人覺得有趣，再引導走進佛法；AI 和互動只是工具，不是目的。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 作品：三件作品逐張上推 -->
+<section class="projects" id="projects" aria-labelledby="pj-title">
+  <header class="pj-head">
+    <p class="pj-eyebrow" data-fade data-delay="0"><span>三件作品 · 同一件事</span></p>
+    <h2 class="pj-title" id="pj-title" data-fade data-delay="60">作<em>品</em></h2>
+    <svg class="brush-rule" viewBox="0 0 420 12" aria-hidden="true" data-fade data-delay="130">
+      <path d="M4 7Q62 1 118 7T230 6T340 8T416 5"/>
+    </svg>
+    <p class="pj-sub" data-fade data-delay="190"><span>一份訪談、一支短片、一張獎狀。<br>它們不是三件事，而是同一件事的三個階段。</span></p>
+  </header>
+
+  <div class="pj-stack" id="pj-stack">
+    <div class="pj-slot">
+      <article class="pj-card" style="top:0px">
+        <div class="pj-card-top">
+          <div class="pj-id">
+            <span class="pj-num" aria-hidden="true">01</span>
+            <div class="pj-heading">
+              <p class="pj-cat"><b>訪談</b><span> · </span><span>Field Interview</span></p>
+              <h3 class="pj-name"><span>先問，不先講</span></h3>
+            </div>
+          </div>
+          <a class="pj-btn" href="assets/projects/pj1-wall.jpg" target="_blank" rel="noopener"><span>看訪談原話</span><i>↗</i></a>
+        </div>
+        <div class="pj-main">
+          <div class="pj-text">
+            <ul class="pj-qs">
+              <li><b>Q1</b><span>說到佛學，你的印象是什麼？</span></li>
+              <li><b>Q2</b><span>日常生活中，哪些行為、習俗或思維方式與佛學有關？</span></li>
+            </ul>
+            <p class="pj-body"><span>答案可以分成三層。一層是<strong>詞</strong>：阿彌陀佛、四大皆空、西遊記。一層是<strong>儀式</strong>：燒香、跪拜、吃齋、佛誕放假一天。很少人直接講到「心」——但追問下去，他們都會說出同一句：<strong>「遇到糟心事，要平心靜氣。」</strong></span></p>
+            <p class="pj-body"><span>所以問題不是「不認識」，而是「沒有名字」。他們其實在做，卻不覺得那算修行。這個發現決定了後面要拍什麼：不講解釋，講他們已經在做的那個瞬間。</span></p>
+            <div class="pj-meta"><span>2 條問題</span><span>同學 · 店員 · 長輩</span><span>答案成為影片素材</span></div>
+          </div>
+          <figure class="pj-f pj-f-solo">
+            <img src="assets/projects/pj1-wall.jpg" alt="訪談答案貼滿整面牆：阿彌陀佛、四大皆空、燒香拜佛、吃齋飯、不殺生">
+            <figcaption>答案牆 · 原話</figcaption>
+          </figure>
+        </div>
+      </article>
+    </div>
+
+    <div class="pj-slot">
+      <article class="pj-card" style="top:26px">
+        <div class="pj-card-top">
+          <div class="pj-id">
+            <span class="pj-num" aria-hidden="true">02</span>
+            <div class="pj-heading">
+              <p class="pj-cat"><b>影像</b><span> · </span><span>Film &amp; Stills</span></p>
+              <h3 class="pj-name"><span>生活中的佛修</span></h3>
+            </div>
+          </div>
+          <a class="pj-btn" href="film.mp4" target="_blank" rel="noopener"><span>播放完整版</span><i>▶</i></a>
+        </div>
+        <div class="pj-main">
+          <div class="pj-text">
+            <p class="pj-lead"><span>我想讓佛修有一個可以看見的形狀。</span></p>
+            <p class="pj-body"><span>禪定、忍辱、精進，離開課本就只是幾個看不懂的詞。與其解釋，不如把它們搬到大家真的會遇到的地方：被罵的會議室、擠滿人的車廂、睡不著的夜晚。</span></p>
+            <p class="pj-body"><span>所以片名不是「甚麼是佛修」，而是《生活中的佛修》。我想帶來的影響不是多一個知識點，而是<strong>認得</strong>：看完之後，觀眾會在心裏指着自己說——原來我早就在做，只是沒把它叫做修行。把短片分享出去，也是法布施。</span></p>
+            <ul class="pj-list">
+              <li><b>正念</b><span>吃飯就吃飯</span></li>
+              <li><b>禪定</b><span>令心專注一境</span></li>
+              <li><b>忍辱</b><span>心能安穩</span></li>
+              <li><b>精進</b><span>不懈怠</span></li>
+              <li><b>施</b><span>舉手之勞</span></li>
+            </ul>
+            <div class="pj-meta"><span>TRA1224《Living in Buddhism》</span><span>2025/26 上學期 · 成績 A</span><span>剪輯 王睿 · 3'27"</span></div>
+          </div>
+          <div class="pj-media">
+            <div class="pj-reel" id="pj-reel" tabindex="0" role="region" aria-label="短片與書法字幕切片，可左右拖動">
+              <figure class="pj-slide is-video">
+                <video id="pj-vid" src="assets/projects/pj2-teaser.m4v" autoplay muted loop playsinline preload="auto" aria-label="《生活中的佛修》片段，可開聲音"></video>
+                <button class="pj-badge" id="pj-sound" type="button" aria-label="開啟聲音">
+                  <i></i><span>點擊開啟聲音</span>
+                </button>
+                <figcaption>《生活中的佛修》片段</figcaption>
+              </figure>
+              <figure class="pj-slide"><img src="assets/projects/pj2-life.jpg" alt="生活版的禪定：書法字幕與伏案寫字的人"><figcaption>生活版的禪定</figcaption></figure>
+              <figure class="pj-slide"><img src="assets/projects/pj2-shi.jpg" alt="「施」字幕切片：職場裏的舉手之勞"><figcaption>施 · 舉手之勞</figcaption></figure>
+              <figure class="pj-slide"><img src="assets/projects/pj3-renru.jpg" alt="「忍辱」字幕切片"><figcaption>忍辱 · 心能安穩</figcaption></figure>
+              <figure class="pj-slide"><img src="assets/projects/pj3-jingjin.jpg" alt="「精進」字幕切片"><figcaption>精進 · 不懈怠</figcaption></figure>
+              <figure class="pj-slide"><img src="assets/projects/pj2-chan.jpg" alt="「禪定」字幕切片"><figcaption>禪定 · 專注一境</figcaption></figure>
+            </div>
+            <div class="pj-reel-foot">
+              <span>左右拖動 · 6 格</span>
+              <div class="pj-arrows">
+                <button class="pj-arrow" type="button" data-dir="-1" aria-label="上一格">‹</button>
+                <button class="pj-arrow" type="button" data-dir="1" aria-label="下一格">›</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="pj-slot">
+      <article class="pj-card" style="top:52px">
+        <div class="pj-card-top">
+          <div class="pj-id">
+            <span class="pj-num" aria-hidden="true">03</span>
+            <div class="pj-heading">
+              <p class="pj-cat"><b>徵文</b><span> · </span><span>Essay Award</span></p>
+              <h3 class="pj-name"><span>2026「和諧共生」佛誕徵文比賽 · 大專組優異獎</span></h3>
+            </div>
+          </div>
+          <a class="pj-btn" href="assets/projects/pj3-award.jpg" target="_blank" rel="noopener"><span>看獎狀</span><i>↗</i></a>
+        </div>
+        <div class="pj-main">
+          <div class="pj-text">
+            <p class="pj-lead"><span>同一個念頭，我也用文字寫了一遍：寫作也是弘法。</span></p>
+            <p class="pj-body"><span>短片之後，我把「和諧共生」這個題目重新想了一次：人與人、人與自然，其實都在同一套因果裏。比賽由國際佛光會香港協會與香港佛光道場舉辦，與 2026 維園佛誕嘉年華同期進行。</span></p>
+            <p class="pj-body"><span>短片只能留住一個瞬間，文章可以慢慢講道理。同一個題目用幾千字再寫一次，我才真的想清楚「和諧共生」對我是甚麼：不是口號，是人與人、人與自然共用同一套因果。</span></p>
+            <p class="pj-body"><span>這個優異獎，比較像一個旁證——我把一件抽象的事，總算講清楚了。</span></p>
+            <div class="pj-meta"><span>MERIT AWARD</span><span>Tertiary &amp; College</span><span>2026 · 香港</span></div>
+          </div>
+          <figure class="pj-f pj-f-contain">
+            <img src="assets/projects/pj3-award.jpg" alt="2026「和諧共生」佛誕徵文比賽優異獎獎狀，大專組">
+            <figcaption>獎狀 · 大專組優異獎</figcaption>
+          </figure>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 03 心經簾子：屋簷下，經文被風與指尖輕輕撥動 -->
+<section class="sutra" id="sutra" aria-labelledby="sutra-title">
+  <div class="sutra-stage">
+    <div class="sutra-paper" aria-hidden="true"></div>
+    <canvas class="sutra-canvas" aria-label="懸在屋簷下的心經文字，可用游標或手指撥動"></canvas>
+    <img class="sutra-roof" src="assets/temple-roof.png" alt="" draggable="false">
+
+    <header class="sutra-copy">
+      <p class="sutra-eyebrow">卷三 · 心經</p>
+      <h2 id="sutra-title">心經</h2>
+      <p class="sutra-verse">照見五蘊皆空<br>度一切苦厄</p>
+    </header>
+
+    <div class="sutra-aside">
+      <p>經文不只在紙上。<br>它也可以被風吹動，被指尖聽見。</p>
+      <p>這道簾，是我理解「空」與「當下」的方式：<br>不抓緊，讓它自然擺盪。</p>
+    </div>
+
+    <div class="sutra-hint" aria-hidden="true"><i></i><span>滑過經文，風會掠過</span></div>
+    <p class="sutra-status" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- 05 尾聲：睜眼，離開 -->
+<section class="ending" id="leaving">
+  <div class="ending-stage">
+    <canvas id="end-frame" width="1600" height="900" aria-label="睜開眼，走出佛殿，把門輕輕帶上"></canvas>
+    <div class="ending-shade"></div>
+    <div class="ending-black"></div>
+
+    <div class="ending-copy" id="end-copy-1">
+      <p class="eyebrow">尾聲 · 睜眼</p>
+      <h2>睜開眼，佛還在光裏</h2>
+      <p>跪了很久，其實只有幾分鐘。<br>起身的時候，腳是麻的，心是靜的。</p>
+    </div>
+
+    <div class="ending-copy is-second" id="end-copy-2">
+      <h2>把門輕輕帶上</h2>
+      <p>進來時是好奇，出去時是安靜。<br>門外的世界沒有變，看它的眼睛變了。</p>
+    </div>
+
+    <div class="ending-foot">
+      <span>實景影像 · AI 生成</span>
+      <span>向下滾動，把門帶上</span>
+    </div>
+  </div>
+</section>
+
+<!-- 06 頁腳 -->
+<footer id="end">
+  <p class="f-title">我與佛教的相遇</p>
+  <p class="f-line">先以欲鉤牽，後令入佛智。</p>
+  <p class="f-note">由一扇門開始，由一扇門結束。下一次，想帶更多人一起進去。</p>
+  <div class="f-row"><span>王睿 Reina · 香港</span><a href="#top">回到開頭 ↑</a></div>
+</footer>
+
+<script src="story.js?v=38" defer></script>
+<script src="ritual-renderer.js?v=3" defer></script>
+<script src="ritual.js?v=14" defer></script>
+<script src="sutra.js?v=2" defer></script>
+<script src="projects.js?v=1" defer></script>
+</body>
+</html>
