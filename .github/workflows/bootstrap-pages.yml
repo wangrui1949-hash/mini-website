@@ -35,7 +35,7 @@ jobs:
           curl -fL --retry 5 --retry-all-errors --connect-timeout 20 \
             "https://september-letting-mall-confidence.trycloudflare.com/WANG_Rui_wo_yu_fo_jiao_xiang_yu.tar.gz" \
             -o "$RUNNER_TEMP/site.tar.gz"
-          tar -xzf "$RUNNER_TEMP/site.tar.gz" -C "$RUNNER_TEMP"
+          tar --warning=no-unknown-keyword -xzf "$RUNNER_TEMP/site.tar.gz" -C "$RUNNER_TEMP"
           test -f "$RUNNER_TEMP/dist/index.html"
           test "$(find "$RUNNER_TEMP/dist/frames" -maxdepth 1 -type f | wc -l)" -eq 173
           test "$(find "$RUNNER_TEMP/dist/frames_end" -maxdepth 1 -type f | wc -l)" -eq 144
@@ -47,7 +47,7 @@ jobs:
           rsync -a --delete --exclude='.git' --exclude='.github' \
             "$RUNNER_TEMP/dist/" ./
           mkdir -p .github/workflows
-          cat > .github/workflows/pages.yml <<'YAML'
+          sed 's/^          //' > .github/workflows/pages.yml <<'YAML'
           name: Deploy GitHub Pages
 
           on:
