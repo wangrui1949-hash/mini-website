@@ -1,4 +1,4 @@
-name: Bootstrap GitHub Pages
+name: Publish complete site to main
 
 on:
   push:
@@ -9,19 +9,14 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
-  group: github-pages
+  group: publish-mini-website
   cancel-in-progress: false
 
 jobs:
-  bootstrap:
+  publish:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -40,66 +35,18 @@ jobs:
           test "$(find "$RUNNER_TEMP/dist/frames" -maxdepth 1 -type f | wc -l)" -eq 173
           test "$(find "$RUNNER_TEMP/dist/frames_end" -maxdepth 1 -type f | wc -l)" -eq 144
 
-      - name: Import site and create permanent Pages workflow
+      - name: Publish site files without touching workflows
         shell: bash
         run: |
           set -euo pipefail
           rsync -a --delete --exclude='.git' --exclude='.github' \
             "$RUNNER_TEMP/dist/" ./
-          mkdir -p .github/workflows
-          sed 's/^          //' > .github/workflows/pages.yml <<'YAML'
-          name: Deploy GitHub Pages
-
-          on:
-            push:
-              branches: [main]
-            workflow_dispatch:
-
-          permissions:
-            contents: read
-            pages: write
-            id-token: write
-
-          concurrency:
-            group: github-pages
-            cancel-in-progress: false
-
-          jobs:
-            deploy:
-              runs-on: ubuntu-latest
-              environment:
-                name: github-pages
-                url: ${{ steps.deployment.outputs.page_url }}
-              steps:
-                - name: Checkout
-                  uses: actions/checkout@v4
-                - name: Configure Pages
-                  uses: actions/configure-pages@v5
-                - name: Upload Pages artifact
-                  uses: actions/upload-pages-artifact@v3
-                  with:
-                    path: .
-                - name: Deploy to GitHub Pages
-                  id: deployment
-                  uses: actions/deploy-pages@v4
-          YAML
-          git rm -q .github/workflows/bootstrap-pages.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy Buddhism site to GitHub Pages [skip ci]"
+          if git diff --cached --quiet; then
+            echo "No site changes to publish."
+            exit 0
+          fi
+          git commit -m "Publish complete Buddhism site [skip ci]"
           git push origin HEAD:main
-
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
